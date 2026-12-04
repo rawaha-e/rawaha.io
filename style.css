@@ -332,8 +332,8 @@ body.dyslexia-font {
 .main-nav a {
   color: var(--color-text);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-weight: 600;
+  font-size: 1.2rem;
   padding-block: 0.25rem;
   border-bottom: 2px solid transparent;
   transition: color var(--transition-fast), border-color var(--transition-fast);
@@ -347,6 +347,12 @@ body.dyslexia-font {
 .main-nav a.active {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
+}
+
+/* Links get their own row when they don't fit beside the logo */
+@media (max-width: 660px) {
+  .header-inner { flex-wrap: wrap; row-gap: 0.5rem; }
+  .main-nav { order: 1; width: 100%; }
 }
 
 /* Settings button */
@@ -389,9 +395,8 @@ body.dyslexia-font {
 
 .section--hero {
   background: var(--color-bg);
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
+  /* Small top gap so the buttons are visible on laptop screens */
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 /* Section title */
