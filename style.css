@@ -21,21 +21,21 @@
 }
 
 /* ============================================================
-   Design tokens — light theme (warm cream)
+   Design tokens — light theme (pale cyan)
    All contrast ratios verified ≥ 4.5:1 (WCAG AA) for normal text.
 ============================================================ */
 :root,
 [data-theme="light"] {
-  --color-bg:            #fbf3e4;
-  --color-bg-alt:        #f3e7d3;
-  --color-bg-card:       #fffaf0;
+  --color-bg:            #ccf8fe;
+  --color-bg-alt:        #b4eef7;
+  --color-bg-card:       #effdff;
   --color-text:          #1a1a2e;
   --color-text-subtle:   #1a1a2e;  /* same as text: grey was hard to read */
   --color-text-inverted: #ffffff;
-  --color-accent:        #2438b0;  /* 7.5:1 or more on every light background */
+  --color-accent:        #2438b0;  /* 7.2:1 or more on every light background */
   --color-accent-hover:  #1c2d94;
   --color-accent-subtle: #e4e6fa;
-  --color-border:        #d6c6a8;
+  --color-border:        #7fc4d0;
   --color-focus:         #2438b0;
 
   /* Badge colours — AA on their respective backgrounds */
@@ -44,7 +44,7 @@
   --color-badge-a11y-bg:  #e6f4ea;
   --color-badge-a11y-text:#1a6630;   /* 5.2:1 on #e6f4ea */
 
-  --color-error:          #b3261e;   /* 5.4:1 on #f3e7d3 */
+  --color-error:          #b3261e;   /* 5.1:1 on #b4eef7 */
 
   --shadow-card:       0 2px 8px rgba(0,0,0,.07);
   --shadow-card-hover: 0 6px 20px rgba(0,0,0,.13);
