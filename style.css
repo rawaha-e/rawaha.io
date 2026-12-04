@@ -21,22 +21,22 @@
 }
 
 /* ============================================================
-   Design tokens — light theme (default)
+   Design tokens — light theme (warm cream)
    All contrast ratios verified ≥ 4.5:1 (WCAG AA) for normal text.
 ============================================================ */
 :root,
 [data-theme="light"] {
-  --color-bg:            #ffffff;
-  --color-bg-alt:        #f4f4f8;
-  --color-bg-card:       #ffffff;
+  --color-bg:            #fbf3e4;
+  --color-bg-alt:        #f3e7d3;
+  --color-bg-card:       #fffaf0;
   --color-text:          #1a1a2e;
-  --color-text-subtle:   #1a1a2e;  /* same as text: grey was hard to read on white */
+  --color-text-subtle:   #1a1a2e;  /* same as text: grey was hard to read */
   --color-text-inverted: #ffffff;
-  --color-accent:        #3d5af1;  /* 5.1:1 on white */
-  --color-accent-hover:  #2b46d9;
-  --color-accent-subtle: #eef0ff;
-  --color-border:        #d0d0e0;
-  --color-focus:         #3d5af1;
+  --color-accent:        #2438b0;  /* 7.5:1 or more on every light background */
+  --color-accent-hover:  #1c2d94;
+  --color-accent-subtle: #e4e6fa;
+  --color-border:        #d6c6a8;
+  --color-focus:         #2438b0;
 
   /* Badge colours — AA on their respective backgrounds */
   --color-badge-ai-bg:    #ffe8f0;
@@ -44,7 +44,7 @@
   --color-badge-a11y-bg:  #e6f4ea;
   --color-badge-a11y-text:#1a6630;   /* 5.2:1 on #e6f4ea */
 
-  --color-error:          #b3261e;   /* 6.0:1 on #f4f4f8 */
+  --color-error:          #b3261e;   /* 5.4:1 on #f3e7d3 */
 
   --shadow-card:       0 2px 8px rgba(0,0,0,.07);
   --shadow-card-hover: 0 6px 20px rgba(0,0,0,.13);
@@ -62,9 +62,9 @@
   --color-bg-alt:        #141428;
   --color-bg-card:       #181830;
   --color-text:          #e8e8f2;
-  --color-text-subtle:   #9898b8;
+  --color-text-subtle:   #e8e8f2;
   --color-text-inverted: #0d0d1a;
-  --color-accent:        #7b93ff;   /* 5.3:1 on #0d0d1a */
+  --color-accent:        #7b93ff;   /* 6.9:1 on #0d0d1a */
   --color-accent-hover:  #9aadff;
   --color-accent-subtle: #1a2045;
   --color-border:        #2a2a48;
@@ -120,7 +120,7 @@
     --color-bg-alt:        #141428;
     --color-bg-card:       #181830;
     --color-text:          #e8e8f2;
-    --color-text-subtle:   #9898b8;
+    --color-text-subtle:   #e8e8f2;
     --color-text-inverted: #0d0d1a;
     --color-accent:        #7b93ff;
     --color-accent-hover:  #9aadff;

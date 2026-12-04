@@ -34,9 +34,12 @@
   ---------------------------------------------------------- */
   var osReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var osHighContrast  = window.matchMedia("(prefers-contrast: more)").matches;
+
+  /* Keep theme and highContrast in step with the script in index.html's <head> */
   var DEFAULTS = {
-    theme:        "auto",
-    highContrast: false,
+    theme:        "dark",
+    highContrast: osHighContrast,
     reducedMotion: osReducedMotion,
     dyslexiaFont: false,
   };
