@@ -26,6 +26,7 @@
   var highContrastCb = document.getElementById("pref-high-contrast");
   var reducedMotionCb= document.getElementById("pref-reduced-motion");
   var dyslexiaCb     = document.getElementById("pref-dyslexia");
+  var swatches       = document.querySelectorAll(".swatch");
 
   /* ----------------------------------------------------------
      Preference defaults
@@ -42,6 +43,7 @@
     highContrast: osHighContrast,
     reducedMotion: osReducedMotion,
     dyslexiaFont: false,
+    lightBg:      "ccf8fe", /* temporary: see the colour picker below */
   };
 
   /* ----------------------------------------------------------
@@ -76,6 +78,14 @@
     } else {
       html.setAttribute("data-theme", prefs.theme);
     }
+
+    /* Light mode background — pressed only while it's the one on screen */
+    html.setAttribute("data-light-bg", prefs.lightBg);
+    swatches.forEach(function (swatch) {
+      var active = !prefs.highContrast && prefs.theme === "light" &&
+        swatch.getAttribute("data-bg") === prefs.lightBg;
+      swatch.setAttribute("aria-pressed", String(active));
+    });
 
     /* Reduced motion — set attribute so CSS kills animations */
     if (prefs.reducedMotion) {
@@ -189,6 +199,23 @@
       savePrefs(prefs);
       applyPrefs(prefs);
       announce("Theme set to " + radio.value + ".");
+    });
+  });
+
+  /* ----------------------------------------------------------
+     Temporary colour picker — compare light mode backgrounds.
+     Picking one switches to light mode so it can be seen.
+  ---------------------------------------------------------- */
+  swatches.forEach(function (swatch) {
+    swatch.addEventListener("click", function () {
+      var prefs = loadPrefs();
+      prefs.lightBg = swatch.getAttribute("data-bg");
+      prefs.theme = "light";
+      prefs.highContrast = false;
+      savePrefs(prefs);
+      syncUI(prefs);
+      applyPrefs(prefs);
+      announce("Light mode with " + swatch.getAttribute("aria-label") + " background.");
     });
   });
 
