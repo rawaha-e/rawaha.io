@@ -332,6 +332,115 @@
   );
 
   /* ----------------------------------------------------------
+     Contact form — accessible validation, then submit to
+     Web3Forms without leaving the page.
+  ---------------------------------------------------------- */
+  var contactForm = document.querySelector(".contact-form");
+
+  if (contactForm) {
+    var statusEl  = document.getElementById("contact-status");
+    var fields    = contactForm.querySelectorAll(".form-field input, .form-field textarea");
+    var submitBtn = contactForm.querySelector('button[type="submit"]');
+    var sending   = false;
+
+    // We show our own messages instead of the browser's bubbles
+    contactForm.setAttribute("novalidate", "");
+
+    function fieldError(field) {
+      var label = contactForm.querySelector('label[for="' + field.id + '"]').textContent;
+      if (field.validity.valueMissing || !field.value.trim()) {
+        return "Please enter your " + label.toLowerCase() + ".";
+      }
+      if (field.validity.typeMismatch) {
+        return "Please enter a valid email address, like name@example.com.";
+      }
+      if (field.validity.tooLong) {
+        return label + " is too long.";
+      }
+      return "";
+    }
+
+    function showError(field, msg) {
+      var errEl = document.getElementById(field.id + "-error");
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", errEl.id);
+      } else {
+        errEl.textContent = "";
+        errEl.hidden = true;
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+      }
+    }
+
+    function setStatus(msg, state) {
+      statusEl.textContent = msg;
+      if (state) statusEl.setAttribute("data-state", state);
+      else statusEl.removeAttribute("data-state");
+    }
+
+    // Once a field has been flagged, re-check it as the user fixes it
+    fields.forEach(function (field) {
+      field.addEventListener("input", function () {
+        if (field.getAttribute("aria-invalid") === "true") {
+          showError(field, fieldError(field));
+        }
+      });
+    });
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+
+      var firstInvalid = null;
+      fields.forEach(function (field) {
+        var msg = fieldError(field);
+        showError(field, msg);
+        if (msg && !firstInvalid) firstInvalid = field;
+      });
+
+      if (firstInvalid) {
+        setStatus("", null);
+        firstInvalid.focus();
+        return;
+      }
+
+      // aria-disabled rather than disabled, so the button keeps focus
+      sending = true;
+      submitBtn.setAttribute("aria-disabled", "true");
+      setStatus("Sending your message…", null);
+
+      fetch(contactForm.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm)
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok || !data.success) throw new Error(data.message);
+          });
+        })
+        .then(function () {
+          contactForm.reset();
+          setStatus("Thanks, your message has been sent.", "success");
+        })
+        .catch(function () {
+          // Fields are left filled in so nothing has to be retyped
+          setStatus(
+            "Sorry, your message couldn't be sent. Please try again, or reach me on LinkedIn.",
+            "error"
+          );
+        })
+        .then(function () {
+          sending = false;
+          submitBtn.removeAttribute("aria-disabled");
+        });
+    });
+  }
+
+  /* ----------------------------------------------------------
      Initialise — restore saved preferences on every page load
   ---------------------------------------------------------- */
   var prefs = loadPrefs();
