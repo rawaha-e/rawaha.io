@@ -6,6 +6,19 @@
   <meta name="description" content="Rawaha El Houssayni — Accessibility &amp; AI enthusiast. Building inclusive digital experiences at the intersection of human cognition and machine intelligence." />
   <meta name="theme-color" content="#3d5af1" />
   <title>Rawaha El Houssayni — Accessibility &amp; AI Enthusiast</title>
+  <!-- Set the theme before first paint so the page doesn't flash. Dark by
+       default; without JS the page follows the device's setting. -->
+  <script>
+    (function () {
+      var prefs = {};
+      try { prefs = JSON.parse(localStorage.getItem("rawaha_a11y_prefs")) || {}; } catch (_) {}
+      var contrast = "highContrast" in prefs
+        ? prefs.highContrast
+        : window.matchMedia("(prefers-contrast: more)").matches;
+      var theme = contrast ? "high-contrast" : prefs.theme || "dark";
+      if (theme !== "auto") document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
