@@ -441,6 +441,52 @@
   }
 
   /* ----------------------------------------------------------
+     Stay up to date — GitHub Pages lets browsers reuse files for
+     10 minutes. On each visit, compare the cached files with the
+     server's and reload once if a new version is out.
+  ---------------------------------------------------------- */
+  var RELOAD_KEY = "rawaha_last_refresh";
+  var interacted = false;
+
+  ["pointerdown", "keydown", "input"].forEach(function (type) {
+    document.addEventListener(type, function () { interacted = true; }, { once: true });
+  });
+
+  function readFile(url, cacheMode) {
+    return fetch(url, { cache: cacheMode }).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.text();
+    });
+  }
+
+  function isOutdated(url) {
+    return readFile(url, "force-cache").then(function (cached) {
+      // no-cache asks the server, and also updates the browser's copy
+      return readFile(url, "no-cache").then(function (latest) {
+        return cached !== latest;
+      });
+    });
+  }
+
+  window.addEventListener("load", function () {
+    if (!/^https?:$/.test(location.protocol)) return;
+
+    Promise.all([location.pathname, "style.css", "main.js"].map(isOutdated))
+      .then(function (results) {
+        // Never reload under someone who is already using the page;
+        // they get the new version on their next page load
+        if (interacted || results.indexOf(true) === -1) return;
+
+        // At most one reload a minute, so this can never loop
+        var last = Number(sessionStorage.getItem(RELOAD_KEY)) || 0;
+        if (Date.now() - last < 60000) return;
+        sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+        location.reload();
+      })
+      .catch(function () { /* offline or storage blocked: keep this version */ });
+  });
+
+  /* ----------------------------------------------------------
      Initialise — restore saved preferences on every page load
   ---------------------------------------------------------- */
   var prefs = loadPrefs();

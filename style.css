@@ -30,7 +30,7 @@
   --color-bg-alt:        #f4f4f8;
   --color-bg-card:       #ffffff;
   --color-text:          #1a1a2e;
-  --color-text-subtle:   #4a4a6a;
+  --color-text-subtle:   #1a1a2e;  /* same as text: grey was hard to read on white */
   --color-text-inverted: #ffffff;
   --color-accent:        #3d5af1;  /* 5.1:1 on white */
   --color-accent-hover:  #2b46d9;
