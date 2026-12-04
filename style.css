@@ -830,6 +830,17 @@ body.dyslexia-font {
 }
 
 .form-status[data-state="error"] { color: var(--color-error); }
+.form-status[data-state="success"] { color: var(--color-badge-a11y-text); }
+
+.form-note {
+  font-size: 0.95rem;
+  color: var(--color-text-subtle);
+}
+
+.contact-form .btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 .contact-alt {
   color: var(--color-text-subtle);
