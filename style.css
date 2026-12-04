@@ -481,9 +481,6 @@ body.dyslexia-font {
   line-height: 1.7;
 }
 
-/* One empty line between the paragraphs */
-.hero-tagline p + p { margin-top: 1.7em; }
-
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
