@@ -17,7 +17,6 @@
         : window.matchMedia("(prefers-contrast: more)").matches;
       var theme = contrast ? "high-contrast" : prefs.theme || "dark";
       if (theme !== "auto") document.documentElement.setAttribute("data-theme", theme);
-      if (prefs.lightBg) document.documentElement.setAttribute("data-light-bg", prefs.lightBg);
     })();
   </script>
   <link rel="stylesheet" href="style.css" />
@@ -47,16 +46,6 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-
-      <!-- TEMPORARY: compare light mode backgrounds. Remove once one is chosen
-           (also .swatch in style.css and lightBg in main.js and <head>). -->
-      <div class="swatches" role="group" aria-label="Light mode background">
-        <button type="button" class="swatch" data-bg="ccf8fe" style="--swatch: #ccf8fe" aria-pressed="false" aria-label="Pale cyan, #CCF8FE" title="Pale cyan, #CCF8FE"></button>
-        <button type="button" class="swatch" data-bg="5d8aa8" style="--swatch: #5d8aa8" aria-pressed="false" aria-label="Steel blue, #5D8AA8" title="Steel blue, #5D8AA8"></button>
-        <button type="button" class="swatch" data-bg="b0dfe5" style="--swatch: #b0dfe5" aria-pressed="false" aria-label="Powder blue, #B0DFE5" title="Powder blue, #B0DFE5"></button>
-        <button type="button" class="swatch" data-bg="89cff0" style="--swatch: #89cff0" aria-pressed="false" aria-label="Baby blue, #89CFF0" title="Baby blue, #89CFF0"></button>
-        <button type="button" class="swatch" data-bg="93c5fd" style="--swatch: #93c5fd" aria-pressed="false" aria-label="Sky blue, #93C5FD" title="Sky blue, #93C5FD"></button>
-      </div>
 
       <button
         id="settings-btn"
@@ -92,11 +81,13 @@
             <h1 id="hero-title">
               <span class="sr-only">Hi, I'm </span>Rawaha El Houssayni
             </h1>
-            <p class="hero-tagline">
-              Software engineer passionate about making technology work
-              for <em>everyone</em>.<br />
-              I believe the best digital products are accessible by design.
-            </p>
+            <div class="hero-tagline">
+              <p>
+                Software engineer passionate about making technology work
+                for <em>everyone</em>.
+              </p>
+              <p>I believe the best digital products are accessible by design.</p>
+            </div>
             <div class="hero-cta">
               <a href="#projects" class="btn btn--primary">See my work</a>
               <a href="#contact" class="btn btn--outline">Get in touch</a>

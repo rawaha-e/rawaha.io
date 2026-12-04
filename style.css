@@ -21,21 +21,21 @@
 }
 
 /* ============================================================
-   Design tokens — light theme (pale cyan)
+   Design tokens — light theme (sky blue)
    All contrast ratios verified ≥ 4.5:1 (WCAG AA) for normal text.
 ============================================================ */
 :root,
 [data-theme="light"] {
-  --color-bg:            #ccf8fe;
-  --color-bg-alt:        #b4eef7;
-  --color-bg-card:       #effdff;
+  --color-bg:            #93c5fd;
+  --color-bg-alt:        #bedcfe;
+  --color-bg-card:       #e4f1ff;
   --color-text:          #1a1a2e;
   --color-text-subtle:   #1a1a2e;  /* same as text: grey was hard to read */
   --color-text-inverted: #ffffff;
-  --color-accent:        #2438b0;  /* 7.2:1 or more on every light background */
+  --color-accent:        #2438b0;  /* 5.1:1 or more on every light background */
   --color-accent-hover:  #1c2d94;
   --color-accent-subtle: #e4e6fa;
-  --color-border:        #7fc4d0;
+  --color-border:        #5590cf;
   --color-focus:         #2438b0;
 
   /* Badge colours — AA on their respective backgrounds */
@@ -44,7 +44,7 @@
   --color-badge-a11y-bg:  #e6f4ea;
   --color-badge-a11y-text:#1a6630;   /* 5.2:1 on #e6f4ea */
 
-  --color-error:          #b3261e;   /* 5.1:1 on #b4eef7 */
+  --color-error:          #b3261e;   /* 4.6:1 on #bedcfe */
 
   --shadow-card:       0 2px 8px rgba(0,0,0,.07);
   --shadow-card-hover: 0 6px 20px rgba(0,0,0,.13);
@@ -52,43 +52,6 @@
 
   --transition-fast: 0.15s ease;
   --transition-med:  0.25s ease;
-}
-
-/* ---- Temporary: light mode backgrounds to compare ---- */
-[data-theme="light"][data-light-bg="b0dfe5"] {
-  --color-bg:       #b0dfe5;
-  --color-bg-alt:   #d0ecef;
-  --color-bg-card:  #ebf7f9;
-  --color-border:   #6fadb6;
-}
-
-[data-theme="light"][data-light-bg="89cff0"] {
-  --color-bg:       #89cff0;
-  --color-bg-alt:   #b8e2f6;
-  --color-bg-card:  #e1f3fc;
-  --color-border:   #4a98bd;
-}
-
-[data-theme="light"][data-light-bg="93c5fd"] {
-  --color-bg:       #93c5fd;
-  --color-bg-alt:   #bedcfe;
-  --color-bg-card:  #e4f1ff;
-  --color-border:   #5590cf;
-}
-
-/* Much darker than the rest, so text, accent and messages darken too */
-[data-theme="light"][data-light-bg="5d8aa8"] {
-  --color-bg:              #5d8aa8;
-  --color-bg-alt:          #9eb9cb;
-  --color-bg-card:         #d7e2ea;
-  --color-border:          #35586f;
-  --color-text:            #000000;
-  --color-text-subtle:     #000000;
-  --color-accent:          #0c1445;  /* 4.7:1 on #5d8aa8 */
-  --color-accent-hover:    #000000;
-  --color-focus:           #0c1445;
-  --color-error:           #6b0f0a;  /* 6.0:1 on #9eb9cb */
-  --color-badge-a11y-text: #0a3517;  /* 6.7:1 on #9eb9cb */
 }
 
 /* ============================================================
@@ -386,33 +349,6 @@ body.dyslexia-font {
   border-bottom-color: var(--color-accent);
 }
 
-/* Temporary colour picker */
-.swatches {
-  display: flex;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
-.swatch {
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  background: var(--swatch);
-  border: 2px solid var(--color-text);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.swatch[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 5px var(--color-text);
-}
-
-/* Own row when the header is tight */
-@media (max-width: 860px) {
-  .header-inner { flex-wrap: wrap; row-gap: 0.75rem; }
-  .swatches { order: 1; width: 100%; justify-content: center; }
-}
-
 /* Settings button */
 .settings-btn {
   display: inline-flex;
@@ -539,6 +475,9 @@ body.dyslexia-font {
   margin-bottom: 2.5rem;
   line-height: 1.7;
 }
+
+/* One empty line between the paragraphs */
+.hero-tagline p + p { margin-top: 1.7em; }
 
 .hero-cta {
   display: flex;
