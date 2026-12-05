@@ -83,7 +83,7 @@
             </h1>
             <p class="hero-tagline">
               Software engineer passionate about making technology work
-              for <em>everyone</em>, who believes the best digital products
+              for <em>everyone</em>, because the best digital products
               are accessible by design.
             </p>
             <div class="hero-cta">
@@ -92,16 +92,27 @@
             </div>
           </div>
 
-          <div class="hero-portrait" aria-hidden="true">
-            <img
-              src="https://placehold.co/360x360/3d5af1/ffffff?text=Rawaha"
-              alt="Portrait of Rawaha El Houssayni"
-              aria-hidden="false"
-              width="360"
-              height="360"
-              class="portrait-img"
-            />
-          </div>
+          <!-- Colours come from the --venn-* tokens, so the diagram follows the theme -->
+          <svg class="hero-diagram" viewBox="170 2 1192 1016" role="img"
+               aria-label="Venn diagram of three circles: accessibility, usability and aesthetics. Universal design is where all three overlap.">
+            <g class="venn-base">
+              <ellipse cx="766" cy="354" rx="371" ry="343" />
+              <ellipse cx="560" cy="657" rx="381" ry="352" />
+              <ellipse cx="972" cy="657" rx="381" ry="352" />
+            </g>
+            <path class="venn-overlap venn-ab" d="M395.3 339.6A381 352 0 0 1 766.0 360.9A381 352 0 0 0 591.0 656.4A371 343 0 0 1 395.3 339.6Z" />
+            <path class="venn-overlap venn-ac" d="M766.0 360.9A381 352 0 0 1 1136.7 339.6A371 343 0 0 1 941.0 656.4A381 352 0 0 0 766.0 360.9Z" />
+            <path class="venn-overlap venn-bc" d="M941.0 656.4A381 352 0 0 1 766.0 953.1A381 352 0 0 1 591.0 656.4A371 343 0 0 0 941.0 656.4Z" />
+            <path class="venn-overlap venn-core" d="M766.0 360.9A381 352 0 0 1 941.0 656.4A371 343 0 0 1 591.0 656.4A381 352 0 0 1 766.0 360.9Z" />
+            <path class="venn-ring venn-ring--b" d="M766.0 953.1A381 352 0 1 1 395.3 339.6" />
+            <path class="venn-ring venn-ring--c" d="M1136.7 339.6A381 352 0 1 1 766.0 953.1" />
+            <path class="venn-ring venn-ring--a" d="M395.3 339.6A371 343 0 0 1 1136.7 339.6" />
+            <text class="venn-label venn-label--a" x="766" y="220">Accessibility</text>
+            <text class="venn-label venn-label--b" x="392" y="714">Usability</text>
+            <text class="venn-label venn-label--c" x="1142" y="714">Aesthetics</text>
+            <text class="venn-label venn-label--core" x="766" y="550">Universal</text>
+            <text class="venn-label venn-label--core" x="766" y="616">Design</text>
+          </svg>
 
         </div>
       </div>
