@@ -49,11 +49,12 @@
   /* Hero diagram: rings and labels, overlaps, centre, inner lines */
   --venn-a:    #00338f;
   --venn-b:    #00506f;
-  --venn-c:    #3348a0;
+  --venn-c:    #2b3d8c;
   --venn-ab:   #5aa5e6;
   --venn-ac:   #4a72dc;
   --venn-bc:   #0a84e4;
   --venn-core: #001a57;
+  --venn-core-text: #ffffff;
   --venn-line: #00338f;
 
   --shadow-card:       0 2px 8px rgba(0,0,0,.07);
@@ -94,7 +95,8 @@
   --venn-ab:   #23629c;
   --venn-ac:   #3a4fb8;
   --venn-bc:   #1173c4;
-  --venn-core: #dfe6ff;
+  --venn-core: #0d0d1a;
+  --venn-core-text: #e8e8f2;
   --venn-line: #0d0d1a;
 
   --shadow-card:       0 2px 8px rgba(0,0,0,.4);
@@ -133,6 +135,7 @@
   --venn-ac:   #333300;
   --venn-bc:   #333300;
   --venn-core: #ffff00;
+  --venn-core-text: #000000;
   --venn-line: #ffffff;
 
   --shadow-card:       none;
@@ -172,7 +175,8 @@
     --venn-ab:   #23629c;
     --venn-ac:   #3a4fb8;
     --venn-bc:   #1173c4;
-    --venn-core: #dfe6ff;
+    --venn-core: #0d0d1a;
+    --venn-core-text: #e8e8f2;
     --venn-line: #0d0d1a;
 
     --shadow-card:       0 2px 8px rgba(0,0,0,.4);
@@ -209,6 +213,7 @@
     --venn-ac:   #333300;
     --venn-bc:   #333300;
     --venn-core: #ffff00;
+    --venn-core-text: #000000;
     --venn-line: #ffffff;
 
     --shadow-card:       none;
@@ -491,7 +496,7 @@ body.dyslexia-font {
   height: auto;
 }
 
-.venn-base    { fill: var(--color-bg-card); }
+.venn-base    { fill: var(--color-bg); }
 .venn-overlap { stroke: var(--venn-line); stroke-width: 4; stroke-linejoin: round; }
 .venn-ab      { fill: var(--venn-ab); }
 .venn-ac      { fill: var(--venn-ac); }
@@ -512,7 +517,7 @@ body.dyslexia-font {
 .venn-label--a    { fill: var(--venn-a); }
 .venn-label--b    { fill: var(--venn-b); }
 .venn-label--c    { fill: var(--venn-c); }
-.venn-label--core { fill: var(--color-text-inverted); font-size: 60px; }
+.venn-label--core { fill: var(--venn-core-text); font-size: 60px; }
 
 /* OpenDyslexic is much wider, so shrink the labels to stay inside the shapes */
 .dyslexia-font .venn-label       { font-size: 46px; letter-spacing: -0.04em; }
