@@ -652,6 +652,13 @@ body.dyslexia-font {
 
 .about-text p + p { margin-top: 1rem; }
 
+.about-lead {
+  font-size: 1.2em;
+  font-style: italic;
+}
+
+.about-text .about-lead + p { margin-top: 1.75rem; } /* a blank line after the lead */
+
 .interest-list {
   list-style: none;
   display: flex;
