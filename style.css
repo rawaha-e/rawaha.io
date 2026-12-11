@@ -827,8 +827,14 @@ body.dyslexia-font {
 /* ============================================================
    Contact
 ============================================================ */
+/* Body text in this section is 115% of the page's; labels, inputs,
+   status and "Or find me on:" inherit it */
+#contact .container {
+  font-size: clamp(1.15rem, 1.0925rem + 0.2875vw, 1.29375rem);
+}
+
 .contact-intro {
-  font-size: 1.1rem;
+  font-size: 1.265rem;
   color: var(--color-text-subtle);
   max-width: 52ch;
   margin-bottom: 2rem;
@@ -846,7 +852,7 @@ body.dyslexia-font {
   align-items: center;
   gap: 0.6rem;
   color: var(--color-accent);
-  font-size: 1.05rem;
+  font-size: 1.2075rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -858,6 +864,11 @@ body.dyslexia-font {
 }
 
 .contact-link:hover { color: var(--color-accent-hover); }
+
+.contact-link svg {
+  width: 1.4375rem;
+  height: 1.4375rem;
+}
 
 /* ---- Contact form ---- */
 .contact-form {
@@ -906,7 +917,7 @@ body.dyslexia-font {
 
 .form-error {
   color: var(--color-error);
-  font-size: 0.95rem;
+  font-size: 1.0925rem;
   font-weight: 600;
 }
 
@@ -920,9 +931,11 @@ body.dyslexia-font {
 .form-status[data-state="success"] { color: var(--color-badge-a11y-text); }
 
 .form-note {
-  font-size: 0.95rem;
+  font-size: 1.0925rem;
   color: var(--color-text-subtle);
 }
+
+.contact-form .btn { font-size: 1.15rem; }
 
 .contact-form .btn[aria-disabled="true"] {
   opacity: 0.6;
