@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var KEY = "rawaha_text_size_picker";
+  var KEY = "rawaha_text_size_picker_v2"; // new key: old saved scales were from the old baseline
   var html = document.documentElement;
 
   /* The section under test. --tsp-scale is used in text-size-picker.css */
@@ -18,7 +18,6 @@
     min: 100,
     max: 250,
     step: 5,
-    titleSelector: ".about-interests .subsection-title",
     textSelector: ".interest-list li"
   };
 
@@ -71,10 +70,9 @@
     // Shows the percentage and the resulting sizes in pixels,
     // so a chosen setting can be written straight into style.css
     function refresh() {
-      var title = px(TARGET.titleSelector);
       var text = px(TARGET.textSelector);
-      out.textContent = scale + "% · title " + title + " · text " + text;
-      input.setAttribute("aria-valuetext", scale + " percent, title " + title + ", text " + text);
+      out.textContent = scale + "% · text " + text;
+      input.setAttribute("aria-valuetext", scale + " percent, text " + text);
     }
 
     input.addEventListener("input", function () {
