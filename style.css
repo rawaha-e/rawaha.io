@@ -652,13 +652,6 @@ body.dyslexia-font {
 
 .about-text p + p { margin-top: 1rem; }
 
-.subsection-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: var(--color-text);
-}
-
 .interest-list {
   list-style: none;
   display: flex;
@@ -670,12 +663,14 @@ body.dyslexia-font {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.975rem;
+  font-size: 1.22rem;
   color: var(--color-text-subtle);
 }
 
 .interest-icon {
   flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
   color: var(--color-accent);
 }
 
