@@ -1,6 +1,7 @@
 /* ============================================================
    EXPERIMENTAL — text size picker
-   A temporary device for stakeholders to try text sizes.
+   A temporary device for stakeholders to try text sizes, one
+   targeted section at a time.
    To remove: delete this file and text-size-picker.css, and
    their <script>/<link> tags in index.html's <head>.
 ============================================================ */
@@ -11,33 +12,36 @@
   var KEY = "rawaha_text_size_picker";
   var html = document.documentElement;
 
-  var SLIDERS = [
-    { id: "base",     label: "Text",     prop: null,     min: 100, max: 200, step: 5 },
-    { id: "headings", label: "Headings", prop: "--tsp-h", min: 100, max: 200, step: 5 }
-  ];
+  /* The section under test. --tsp-scale is used in text-size-picker.css */
+  var TARGET = {
+    label: "What I care about",
+    min: 100,
+    max: 250,
+    step: 5,
+    titleSelector: ".about-interests .subsection-title",
+    textSelector: ".interest-list li"
+  };
 
   function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; }
+    try { return Number(JSON.parse(localStorage.getItem(KEY)).scale) || TARGET.min; }
+    catch (_) { return TARGET.min; }
   }
 
-  function save(values) {
-    try { localStorage.setItem(KEY, JSON.stringify(values)); } catch (_) {}
+  function save(scale) {
+    try { localStorage.setItem(KEY, JSON.stringify({ scale: scale })); } catch (_) {}
   }
 
-  function apply(values) {
-    var base = values.base || 100;
-    // Scales every rem on the page, as a larger browser font setting would
-    html.style.fontSize = base === 100 ? "" : base + "%";
-    html.style.setProperty("--tsp-h", (values.headings || 100) / 100);
+  function apply(scale) {
+    html.style.setProperty("--tsp-scale", scale / 100);
   }
 
   // Apply before first paint so the page doesn't jump
-  var values = load();
-  apply(values);
+  var scale = load();
+  apply(scale);
 
   function px(selector) {
     var el = document.querySelector(selector);
-    return el ? Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10 + "px" : "";
+    return el ? Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10 + "px" : "?";
   }
 
   function build() {
@@ -49,64 +53,52 @@
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Text size picker (experimental)");
 
-    var outputs = {};
+    var label = document.createElement("label");
+    label.htmlFor = "tsp-scale";
+    label.textContent = TARGET.label;
 
-    SLIDERS.forEach(function (s) {
-      var inputId = "tsp-" + s.id;
-      var row = document.createElement("div");
-      row.className = "tsp-row";
+    var input = document.createElement("input");
+    input.type = "range";
+    input.id = "tsp-scale";
+    input.min = TARGET.min;
+    input.max = TARGET.max;
+    input.step = TARGET.step;
+    input.value = scale;
 
-      var label = document.createElement("label");
-      label.htmlFor = inputId;
-      label.textContent = s.label;
+    var out = document.createElement("output");
+    out.htmlFor = "tsp-scale";
 
-      var input = document.createElement("input");
-      input.type = "range";
-      input.id = inputId;
-      input.min = s.min;
-      input.max = s.max;
-      input.step = s.step;
-      input.value = values[s.id] || s.min;
-
-      var out = document.createElement("output");
-      out.htmlFor = inputId;
-      outputs[s.id] = { out: out, input: input };
-
-      input.addEventListener("input", function () {
-        values[s.id] = Number(input.value);
-        apply(values);
-        save(values);
-        refresh();
-      });
-
-      row.appendChild(label);
-      row.appendChild(input);
-      row.appendChild(out);
-      box.appendChild(row);
-    });
-
-    // Readouts show the percentage and the resulting size in pixels,
+    // Shows the percentage and the resulting sizes in pixels,
     // so a chosen setting can be written straight into style.css
     function refresh() {
-      var base = values.base || 100;
-      var h = values.headings || 100;
-      outputs.base.out.textContent = base + "% · " + px("body");
-      outputs.headings.out.textContent = h + "% · " + px(".section-title");
-      outputs.base.input.setAttribute("aria-valuetext", base + " percent, body text " + px("body"));
-      outputs.headings.input.setAttribute("aria-valuetext", h + " percent, section headings " + px(".section-title"));
+      var title = px(TARGET.titleSelector);
+      var text = px(TARGET.textSelector);
+      out.textContent = scale + "% · title " + title + " · text " + text;
+      input.setAttribute("aria-valuetext", scale + " percent, title " + title + ", text " + text);
     }
+
+    input.addEventListener("input", function () {
+      scale = Number(input.value);
+      apply(scale);
+      save(scale);
+      refresh();
+    });
 
     var reset = document.createElement("button");
     reset.type = "button";
     reset.className = "tsp-reset";
     reset.textContent = "Reset";
     reset.addEventListener("click", function () {
-      values = {};
-      apply(values);
-      save(values);
-      SLIDERS.forEach(function (s) { outputs[s.id].input.value = s.min; });
+      scale = TARGET.min;
+      input.value = scale;
+      apply(scale);
+      save(scale);
       refresh();
     });
+
+    box.appendChild(label);
+    box.appendChild(input);
+    box.appendChild(out);
     box.appendChild(reset);
 
     // Sit directly to the left of the Accessibility button
