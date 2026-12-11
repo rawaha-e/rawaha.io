@@ -9,16 +9,17 @@
 (function () {
   "use strict";
 
-  var KEY = "rawaha_text_size_picker_v2"; // new key: old saved scales were from the old baseline
+  var KEY = "rawaha_text_size_picker_v3"; // new key per target, so old saved scales don't carry over
   var html = document.documentElement;
 
   /* The section under test. --tsp-scale is used in text-size-picker.css */
   var TARGET = {
-    label: "What I care about",
+    label: "Projects",
     min: 100,
     max: 250,
     step: 5,
-    textSelector: ".interest-list li"
+    titleSelector: ".project-title",
+    textSelector: ".project-desc"
   };
 
   function load() {
@@ -70,9 +71,10 @@
     // Shows the percentage and the resulting sizes in pixels,
     // so a chosen setting can be written straight into style.css
     function refresh() {
+      var title = px(TARGET.titleSelector);
       var text = px(TARGET.textSelector);
-      out.textContent = scale + "% · text " + text;
-      input.setAttribute("aria-valuetext", scale + " percent, text " + text);
+      out.textContent = scale + "% · title " + title + " · text " + text;
+      input.setAttribute("aria-valuetext", scale + " percent, title " + title + ", text " + text);
     }
 
     input.addEventListener("input", function () {

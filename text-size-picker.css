@@ -3,12 +3,17 @@
    The picker uses px so it stays put while the page text scales.
 ============================================================ */
 
-/* Target: "What I care about" bullet text and icons, starting from the
-   chosen size (the title now matches "About me" and isn't scaled) */
-.interest-list li { font-size: calc(1.22rem * var(--tsp-scale, 1)); }
-.interest-list .interest-icon {
-  width: calc(1.4rem * var(--tsp-scale, 1));
-  height: calc(1.4rem * var(--tsp-scale, 1));
+/* Target: Projects section content — titles, buttons, descriptions,
+   sources and tags scale together (the "Projects" heading doesn't) */
+.project-title     { font-size: calc(1.15rem * var(--tsp-scale, 1)); }
+.project .info-btn { font-size: calc(0.82rem * var(--tsp-scale, 1)); }
+.project-desc      { font-size: calc(0.95rem * var(--tsp-scale, 1)); }
+.project-source    { font-size: calc(0.8rem * var(--tsp-scale, 1)); }
+.project-tags li   { font-size: calc(0.78rem * var(--tsp-scale, 1)); }
+.project .project-ext,
+.project .info-btn svg {
+  width: calc(16px * var(--tsp-scale, 1));
+  height: calc(16px * var(--tsp-scale, 1));
 }
 
 .header-inner { flex-wrap: wrap; row-gap: 8px; }
