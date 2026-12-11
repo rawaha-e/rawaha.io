@@ -3,15 +3,17 @@
    The picker uses px so it stays put while the page text scales.
 ============================================================ */
 
-/* Headings slider: an extra multiplier on top of the base size */
-#hero-title       { font-size: calc(clamp(2.5rem, 5vw + 1rem, 4.5rem) * var(--tsp-h, 1)); }
-.section-title    { font-size: calc(clamp(1.75rem, 3vw + 0.5rem, 2.5rem) * var(--tsp-h, 1)); }
-.subsection-title { font-size: calc(1.1rem * var(--tsp-h, 1)); }
-.project-title    { font-size: calc(1.15rem * var(--tsp-h, 1)); }
+/* Target: "What I care about" title, bullet text and bullet icons */
+.about-interests .subsection-title { font-size: calc(1.1rem * var(--tsp-scale, 1)); }
+.interest-list li                  { font-size: calc(0.975rem * var(--tsp-scale, 1)); }
+.interest-list .interest-icon {
+  width: calc(18px * var(--tsp-scale, 1));
+  height: calc(18px * var(--tsp-scale, 1));
+}
 
 .header-inner { flex-wrap: wrap; row-gap: 8px; }
 
-/* Stays at the right, wrapping to its own row when text grows too big */
+/* Stays at the right, wrapping to its own row when space runs out */
 .tsp-actions {
   margin-inline-start: auto;
   display: flex;
@@ -22,9 +24,12 @@
 
 .tsp {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: auto 120px auto;
+  grid-template-areas:
+    "label slider reset"
+    "out   out    reset";
   align-items: center;
-  column-gap: 10px;
+  column-gap: 8px;
   padding: 4px 10px;
   border: 1.5px dashed var(--color-border);
   border-radius: 8px;
@@ -33,30 +38,24 @@
   color: var(--color-text);
 }
 
-.tsp-row {
-  display: grid;
-  grid-template-columns: 56px 96px 80px;
-  align-items: center;
-  column-gap: 8px;
-  grid-column: 1;
-}
+.tsp label { grid-area: label; font-weight: 600; white-space: nowrap; }
 
-.tsp-row label { font-weight: 600; }
-
-.tsp-row input[type="range"] {
+.tsp input[type="range"] {
+  grid-area: slider;
   width: 100%;
   accent-color: var(--color-accent);
   cursor: pointer;
 }
 
-.tsp-row output {
+.tsp output {
+  grid-area: out;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-subtle);
+  white-space: nowrap;
 }
 
 .tsp-reset {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-area: reset;
   padding: 4px 10px;
   font: inherit;
   font-weight: 600;
@@ -79,6 +78,5 @@
 }
 
 @media (max-width: 480px) {
-  .tsp-row { grid-template-columns: 58px 1fr 80px; }
-  .tsp { grid-template-columns: 1fr auto; }
+  .tsp { grid-template-columns: auto 1fr auto; }
 }
